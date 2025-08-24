@@ -39,8 +39,7 @@ const UserSettings = Loader(lazy(() => import('src/content/applications/Users/se
 
 // 🌾 RSBSA Modules - Registry System for Basic Sectors in Agriculture
 const RSBSAForm = Loader(lazy(() => import('src/beneficiary_contents/applications/RSBSA_FORM'))); // Main RSBSA form component
-const BeneficiaryPersonalDetails = Loader(lazy(() => import('src/beneficiary_contents/applications/Users/profile/BeneficiaryPersonalDetails'))); // Personal Details for RSBSA beneficiaries
-// NOTE: RSBSAStatus and RSBSAList removed - beneficiaries should not have access to application lists or status tracking
+
 
 // 🎨 UI Components
 const Buttons = Loader(lazy(() => import('src/content/pages/Components/Buttons')));
@@ -162,18 +161,27 @@ const routes = [
         path: 'profile',
         children: [
           { path: '', element: <Navigate to="details" replace /> },
-          { path: 'details', element: <BeneficiaryPersonalDetails /> },
+          { path: 'details', element: <UserProfile /> },
           { path: 'settings', element: <UserSettings /> }
         ] 
       },
       
       // 🌾 RSBSA Routes Section - Registry System for Basic Sectors in Agriculture
-      // Beneficiaries can ONLY access the main application form - no status tracking or lists
+      // This matches your sidebar navigation structure from the menu you showed me
       { 
         path: 'RSBSA_FORM', // 📝 Main RSBSA application form
         element: <RSBSAForm /> // This route matches "/beneficiary/RSBSA_FORM" from your sidebar
       },
-      // NOTE: Removed rsbsa/status and rsbsa/list routes - beneficiaries should not see application lists or status
+      {
+        path: 'rsbsa', // 📊 RSBSA management section with nested routes
+        children: [
+          { 
+            path: '', // Default redirect to status when accessing /beneficiary/rsbsa/
+            element: <Navigate to="status" replace /> 
+          },
+         
+        ]
+      },
 
       { path: '*', element: <Status404 /> } // Catch-all for unmatched beneficiary routes
     ]

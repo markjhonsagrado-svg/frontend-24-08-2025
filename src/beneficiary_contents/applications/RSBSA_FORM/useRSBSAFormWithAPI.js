@@ -1,3 +1,4 @@
+/* eslint-disable no-else-return */
 import { useState, useEffect, useCallback } from 'react';
 import { 
   beneficiaryDetailsService, 

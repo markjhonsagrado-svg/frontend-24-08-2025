@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -25,7 +26,6 @@ import {
 import { styled } from '@mui/material/styles';
 
 // Import the BeneficiaryPersonalDetails component
-import BeneficiaryPersonalDetails from './BeneficiaryPersonalDetails';
 
 // Styled components for better UI
 const StyledPaper = styled(Paper)(({ theme }) => ({
@@ -317,9 +317,9 @@ function BeneficiaryProfile() {
 
           {/* Tab Content */}
           <Box sx={{ p: 3 }}>
-            <TabPanel value={currentTab} index={0}>
-              <BeneficiaryPersonalDetails />
-            </TabPanel>
+           
+           
+ =
             
             <TabPanel value={currentTab} index={1}>
               <Box sx={{ textAlign: 'center', py: 8 }}>
